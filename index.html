@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kateryna Yevdoshenko</title>
+<meta name="description" content="Kateryna Yevdoshenko — graphic designer based in Arnhem. Projects and workshops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff; --panel:#f7f6f3; --ink:#111; --mute:#8a8984; --line:#d9d8d4;
+    --y:#ffff4f; --p:#f3baf5; --o:#f0773f; --b:#3d5ef0; --v:#a656dc; --g:#78f77f;
+    --u:calc(100vw / 1165);
+    --cap:max(13.5px, calc(var(--u) * 11.6));
+    --small:max(11px, calc(var(--u) * 8.4));
+    --tiny:max(10px, calc(var(--u) * 5.6));
+    --nav:max(14px, calc(var(--u) * 11.5));
+    --gut:calc(var(--u) * 12);
+    --edge:calc(var(--u) * 8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:-0.005em}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--y);color:#111}
+  [hidden]{display:none!important}
+
+  /* hover-colour chips */
+  .chip{background:#fff;border-radius:2px;transition:background .15s}
+  .chip:hover{background:var(--h)!important}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;
+      padding:calc(var(--u)*6) calc(var(--u)*4);font-size:var(--nav);pointer-events:none}
+  nav .grp{display:flex;gap:calc(var(--u)*3)}
+  nav a{pointer-events:auto;padding:calc(var(--u)*3.5) calc(var(--u)*4.5);line-height:1.15}
+
+  /* ---------- home panel ---------- */
+  main{margin:calc(var(--u)*45) var(--edge) 0;background:var(--panel);padding:0 var(--gut) calc(var(--u)*10)}
+  .heads{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-bottom:1px solid var(--ink)}
+  .heads button{text-align:center;font-weight:600;font-size:max(28px,calc(var(--u)*27));letter-spacing:-0.01em;
+                padding:calc(var(--u)*17) 0 calc(var(--u)*14);line-height:1;cursor:default;transition:font-size .35s ease,padding .35s ease}
+  .heads.small button{font-size:max(15px,calc(var(--u)*13));padding:calc(var(--u)*34) 0 calc(var(--u)*7)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*25);position:relative;padding-top:calc(var(--u)*7)}
+  .cols::before{content:"";position:absolute;left:50%;top:calc(var(--u)*7);bottom:0;width:1px;background:var(--line)}
+  .col{min-width:0}
+
+  .item{margin-bottom:calc(var(--u)*30);opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+  .item.in{opacity:1;transform:none}
+  .media{width:100%;aspect-ratio:1099/774;position:relative;overflow:hidden;background:#e9e8e4;cursor:zoom-in;display:block}
+  .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .media:hover img{transform:scale(1.015)}
+  a.media{cursor:pointer}
+  .open{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*6);z-index:2;font-size:var(--small);
+        padding:calc(var(--u)*2.5) calc(var(--u)*4);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s,background .15s}
+  a.media:hover .open{opacity:1;transform:none;background:var(--h)}
+  .slides img{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .slides img.on{opacity:1}
+  .count{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*6);z-index:2;font-size:var(--small);
+         padding:calc(var(--u)*2.5) calc(var(--u)*4);font-variant-numeric:tabular-nums}
+  .pair{background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14);padding:calc(var(--u)*12) calc(var(--u)*9)}
+  .pair img{width:100%;aspect-ratio:511/724;object-fit:cover;display:block;cursor:zoom-in;transition:transform .6s ease}
+  .pair img:hover{transform:translateY(-3px)}
+
+  .band{display:grid;grid-template-columns:1fr auto;gap:1em;align-items:center;
+        font-size:var(--small);font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.1;
+        padding:calc(var(--u)*5) calc(var(--u)*8);color:#111}
+  .band .r{text-align:right}
+  .c1{background:var(--y)}.c2{background:var(--p)}.c3{background:var(--o)}.c4{background:var(--b)}.c5{background:var(--v)}.c6{background:var(--g)}
+  .cap{font-size:var(--cap);line-height:1.12;margin-top:calc(var(--u)*9)}
+  .cap.ind{text-indent:calc(var(--u)*19.5)}
+
+  /* ---------- project pages ---------- */
+  .page{padding:calc(var(--u)*30) calc(var(--u)*21) 0}
+  .page .full{width:100%;display:block;cursor:zoom-in;margin-bottom:calc(var(--u)*8)}
+  .page .full img{width:100%;display:block}
+  .page .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8);margin-bottom:calc(var(--u)*24)}
+  .page .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);margin-bottom:calc(var(--u)*8)}
+  .page .tri + .full,.page .two + .full{margin-top:0}
+  .page figure img{width:100%;display:block;cursor:zoom-in;object-fit:cover}
+  .page .tri img,.page .two img{aspect-ratio:2000/1412}
+  .page figcaption{font-size:var(--tiny);line-height:1.2;margin-top:calc(var(--u)*5);white-space:pre-line}
+  .page figure{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+  .page figure.in{opacity:1;transform:none}
+  .info{display:grid;grid-template-columns:1fr 2fr;gap:calc(var(--u)*25);margin-top:calc(var(--u)*24);padding-top:calc(var(--u)*10);border-top:1px solid var(--ink)}
+  .info .cap{margin-top:0}
+  .info .band{margin-bottom:calc(var(--u)*8)}
+  .pnav{display:flex;justify-content:space-between;margin-top:calc(var(--u)*24);font-size:var(--nav)}
+  .pnav a{padding:calc(var(--u)*3.5) calc(var(--u)*4.5);background:var(--panel)}
+
+
+  /* ---------- playful project layouts ---------- */
+  .phead{display:grid;grid-template-columns:1.3fr 1fr;gap:calc(var(--u)*25);align-items:end;margin-bottom:calc(var(--u)*24);padding-bottom:calc(var(--u)*12);border-bottom:1px solid var(--ink)}
+  .phead h1{font-weight:600;font-size:max(26px,calc(var(--u)*34));line-height:.9;letter-spacing:-.035em}
+  .phead h1 .alt{display:block;color:var(--mute);font-weight:500;font-size:.5em;letter-spacing:-.02em;margin-top:.35em}
+  .phead .band{margin-bottom:calc(var(--u)*8)}
+  .phead .cap{margin-top:0}
+  .page .off{width:62%;margin-bottom:calc(var(--u)*24)}
+  .page .off.r{margin-left:auto}
+  .page .off.mid{width:48%;margin-left:26%}
+  .page .off img{width:100%;display:block}
+  .page .off figcaption{font-size:var(--small)}
+  .page .stagger{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16);margin-bottom:calc(var(--u)*24);align-items:start}
+  .page .stagger figure:nth-child(2){margin-top:calc(var(--u)*90)}
+  .page .stagger img{aspect-ratio:2000/1412}
+  .page .mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*8);margin-bottom:calc(var(--u)*24)}
+  .page .mosaic figure:first-child{grid-row:span 2}
+  .page .mosaic img{width:100%;height:100%;object-fit:cover}
+  .quote{font-weight:600;font-size:max(30px,calc(var(--u)*46));line-height:1.02;letter-spacing:-.03em;margin:calc(var(--u)*40) 0 calc(var(--u)*44);max-width:16em}
+  .quote.r{margin-left:auto;text-align:right}
+  .quote mark{background:var(--hl,var(--y));color:inherit;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .strip-wrap{position:relative;margin:0 calc(var(--u)*-21) calc(var(--u)*24)}
+  .strip{display:flex;gap:calc(var(--u)*8);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc(var(--u)*21) calc(var(--u)*6);scrollbar-width:none;cursor:grab}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{flex:0 0 46%;min-width:0;scroll-snap-align:start}
+  .strip img{aspect-ratio:2000/1412}
+  .strip-nav{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*6) calc(var(--u)*21) 0;font-size:var(--small)}
+  .strip-nav span{color:var(--mute)}
+  .strip-nav .btns{display:flex;gap:4px}
+  .strip-nav button{padding:3px 9px;background:var(--panel)}
+  .page figure img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .page figure:nth-of-type(odd):hover img{transform:rotate(-.8deg) scale(1.01)}
+  .page figure:nth-of-type(even):hover img{transform:rotate(.8deg) scale(1.01)}
+  .page .full.dark{background:#111}
+  @media (max-width:700px){
+    .phead{grid-template-columns:1fr}
+    .page .off,.page .off.mid{width:100%;margin-left:0}
+    .page .stagger figure:nth-child(2){margin-top:30px}
+    .strip figure{flex-basis:82%}
+    .page .mosaic{grid-template-columns:1fr;grid-template-rows:auto}
+    .page .mosaic figure:first-child{grid-row:auto}
+  }
+
+
+  /* ---------- type page: its own rhythm ---------- */
+    .inv{background:#111;color:#f7f6f3;margin:0 calc(var(--u)*-21) calc(var(--u)*30);padding:calc(var(--u)*70) calc(var(--u)*21) calc(var(--u)*30)}
+  .inv h1{font-weight:600;font-size:max(56px,calc(var(--u)*118));line-height:.82;letter-spacing:-.05em}
+  .inv h1 span{display:block;padding-left:1.1em}
+  .inv .row{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*25);margin-top:calc(var(--u)*26);align-items:end}
+  .inv .band{color:#111}
+  .tilt{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*30);padding:calc(var(--u)*10) calc(var(--u)*30) calc(var(--u)*40)}
+  .tilt figure:first-child img{transform:rotate(-2.5deg)}
+  .tilt figure:last-child{margin-top:calc(var(--u)*50)}
+  .tilt figure:last-child img{transform:rotate(2deg)}
+  .tilt figure:hover img{transform:rotate(0) scale(1.02)!important}
+  .split{display:grid;grid-template-columns:1fr 2fr;gap:calc(var(--u)*25);margin-bottom:calc(var(--u)*30)}
+  .split .stick{position:sticky;top:calc(var(--u)*70);align-self:start;font-weight:600;font-size:max(60px,calc(var(--u)*150));line-height:.8;letter-spacing:-.06em}
+  .split .stick small{display:block;font-size:var(--small);font-weight:600;letter-spacing:.01em;text-transform:uppercase;margin-top:1.4em;line-height:1.3}
+  .split .imgs{display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);margin-bottom:calc(var(--u)*30)}
+  .grid4 img{aspect-ratio:2000/1412}
+  .grid4 figure:nth-child(2),.grid4 figure:nth-child(3){transform:translateY(calc(var(--u)*24))}
+  .scans{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*14) calc(var(--u)*10);margin-bottom:calc(var(--u)*40)}
+  .scans img{aspect-ratio:595/420;box-shadow:0 1px 0 var(--line)}
+  .scans figure:nth-child(3n+2){transform:translateY(calc(var(--u)*14))}
+  @media (max-width:700px){.scans{grid-template-columns:1fr 1fr}.scans figure{transform:none!important}}
+  .film{background:#111;margin:0 calc(var(--u)*-21) calc(var(--u)*30);padding:calc(var(--u)*24) calc(var(--u)*21);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:calc(var(--u)*8);align-items:center}
+  .film img{aspect-ratio:3/2;object-fit:cover}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:calc(var(--u)*30)}
+  .duo img{aspect-ratio:4/3;object-fit:cover}
+  @media (max-width:700px){.film,.duo{grid-template-columns:1fr}}
+  .posterrow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);margin-bottom:calc(var(--u)*24);align-items:end}
+  .page .posterrow .poster img{aspect-ratio:1622/2294!important;object-fit:contain;background:var(--panel)}
+  .posterrow .stack{display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+  @media (max-width:700px){.posterrow{grid-template-columns:1fr}}
+  .quote.mono{font-weight:500;letter-spacing:.06em;text-align:center;max-width:none}
+  @media (max-width:700px){
+    .inv .row,.tilt,.split{grid-template-columns:1fr}
+    .split .stick{position:static}
+    .tilt figure:last-child{margin-top:0}
+    .grid4 figure{transform:none!important}
+  }
+
+
+  /* ---------- uniform frames: every photo on project pages has the same proportion ---------- */
+  .page figure img{width:100%;height:auto!important;aspect-ratio:2000/1412!important;object-fit:cover}
+  .page .mosaic{grid-template-columns:repeat(3,1fr)!important;grid-template-rows:auto!important}
+  .page .mosaic figure:first-child{grid-row:auto!important}
+  .page .film{grid-template-columns:repeat(3,1fr)!important}
+  .page .stagger figure:nth-child(2){margin-top:calc(var(--u)*60)}
+  @media (max-width:700px){.page .mosaic,.page .film{grid-template-columns:1fr!important}}
+
+  /* ---------- footer ---------- */
+  footer{margin:calc(var(--u)*17) calc(var(--u)*21) 0;border-top:1px solid var(--ink);padding-top:calc(var(--u)*170);font-size:var(--cap);line-height:1.2}
+  footer .row{display:grid;grid-template-columns:1fr 2fr;padding:calc(var(--u)*6) 0}
+  footer .row.rule{border-top:1px solid var(--ink)}
+  footer .gap{height:calc(var(--u)*45)}
+  footer .row > div{display:flex;flex-direction:column;align-items:flex-start}
+  footer a.chip{padding:0 .25em;margin-left:-.25em}
+  footer .last{padding-bottom:calc(var(--u)*10)}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(247,246,243,.97);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  .lb.show{display:flex}
+  .lb img{max-width:94vw;max-height:88vh;object-fit:contain;display:block;cursor:default}
+  .lb .bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:13px;gap:1em}
+  .lb .bar .cap2{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb .nav2{display:flex;gap:4px;flex:none}
+  .lb .nav2 button,.lb .x{padding:5px 10px}
+  .lb .x{position:absolute;top:12px;right:14px;font-size:13px}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:700px){
+    :root{--u:calc(100vw / 520);--gut:12px}
+    main{margin-top:52px}
+    .heads button{cursor:pointer;color:var(--mute);font-size:24px;padding:18px 0 14px}
+    .heads button.active{color:var(--ink)}
+    .heads.small button{font-size:15px;padding:44px 0 9px}
+    .cols{grid-template-columns:1fr;padding-top:12px}
+    .cols::before{display:none}
+    .col:not(.active){display:none}
+    .page{padding-top:56px}
+    .page .tri{grid-template-columns:1fr}
+    .page figcaption{font-size:12px}
+    .info{grid-template-columns:1fr}
+    .open{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    .item,.page figure{opacity:1;transform:none}
+  }
+
+  /* ---------- breathing room on all project / workshop pages ---------- */
+  .page{--side:calc(var(--u)*150);--gap:calc(var(--u)*26);--block:calc(var(--u)*80);padding-left:var(--side)!important;padding-right:var(--side)!important}
+  .page .phead{margin-bottom:var(--block)}
+  .page .full,.page .tri,.page .two,.page .stagger,.page .mosaic,.page .grid4,.page .scans,.page .posterrow,.page .off,.page .split,.page .tilt,.page .duo{margin-bottom:var(--block)!important;gap:var(--gap)!important}
+  .page .film{margin-left:calc(var(--side)*-1)!important;margin-right:calc(var(--side)*-1)!important;padding:calc(var(--u)*50) var(--side)!important;margin-bottom:var(--block)!important;gap:var(--gap)!important}
+  .page .strip-wrap{margin:0 calc(var(--side)*-1) var(--block)!important}
+  .page .strip{padding:0 var(--side) calc(var(--u)*6)!important;gap:var(--gap)!important}
+  .page .strip-nav{padding:calc(var(--u)*8) var(--side) 0!important}
+  .page .stack{gap:var(--gap)!important}
+  .page .posterrow{grid-template-columns:.72fr 1fr!important;align-items:start!important}
+  .page .quote{margin:calc(var(--u)*30) 0 var(--block)!important}
+  .page figure:hover img{transform:none!important}
+  .page .tilt figure:first-child img{transform:rotate(-2deg)!important}
+  .page .tilt figure:last-child img{transform:rotate(1.5deg)!important}
+  .pnav-wrap{padding-top:calc(var(--u)*20)!important}
+  @media (max-width:700px){.page{--side:16px;--gap:12px;--block:40px}.page .posterrow{grid-template-columns:1fr!important}}
+  .page .band{display:none!important}
+  section[data-page="heart"]{--pc:var(--y)}
+  section[data-page="depth"]{--pc:var(--p)}
+  section[data-page="type"]{--pc:var(--g)}
+  section[data-page="glory"]{--pc:var(--o)}
+  section[data-page="photobook"]{--pc:var(--b)}
+  section[data-page="branches"]{--pc:var(--v)}
+  section[data-page="tea"]{--pc:var(--g)}
+  section[data-page="beach"]{--pc:var(--y)}
+  section[data-page="letters"]{--pc:var(--p)}
+  section[data-page="neuro"]{--pc:var(--b)}
+  .page[data-page]{padding-top:calc(var(--u)*70)!important}
+  .page .quote{font-size:max(18px,calc(var(--u)*22))!important;font-weight:500!important;letter-spacing:-.01em!important;line-height:1.2!important;max-width:28em}
+  .page .quote mark{background:none!important;padding:0!important;color:inherit!important}
+  .band .r{display:none!important}
+  /* colour-block headings, like the reference */
+  main{padding-top:0}
+  .heads{border-bottom:0!important;margin:0;background:none}
+  .heads button{color:#111!important;letter-spacing:-.02em}
+  .heads button[data-tab="projects"]{background:#3d6af0}
+  .heads button[data-tab="workshops"]{background:#6ae8b4}
+  .heads{column-gap:calc(var(--u)*25);background:#fff!important}
+  @media (max-width:700px){.heads button{opacity:.45}.heads button.active{opacity:1}}
+  nav{padding:calc(var(--u)*10) calc(var(--u)*16)!important}
+  nav .grp{gap:calc(var(--u)*12)!important}
+  main#home{margin-top:calc(var(--u)*50)!important}
+  .page[data-page]{padding-top:calc(var(--u)*75)!important}
+  /* nav as a clean white bar; headings stick right under it */
+  nav{background:#fff;pointer-events:auto}
+  nav a.chip{background:transparent}
+  .heads{top:var(--navh,0px)!important}
+  .heads.small button{padding:calc(var(--u)*9) 0 calc(var(--u)*8)!important}
+  @media (max-width:700px){.heads.small button{padding:10px 0 9px!important}}
+  nav{transition:transform .35s ease}
+  nav.hide{transform:translateY(-100%)}
+  .heads{transition:top .35s ease}
+  body.navhidden .heads{top:0!important}
+  .media .count,.media .count:hover,#workshops .count{background:none!important;color:#fff!important;text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.4);padding:0!important}
+  .media .count:hover{text-decoration:underline}
+  .media .count{display:none!important}
+  main#home,.heads button{background-color:#fff}
+  main#home{background:#fff!important}
+  /* project header, editorial style */
+  .page .phead{display:block!important;border:0!important;padding:0!important;
+    margin-left:calc((var(--side) - var(--u)*20)*-1);margin-right:calc((var(--side) - var(--u)*20)*-1)}
+  .page .phead h1{font-weight:700!important;font-size:max(28px,calc(var(--u)*38))!important;line-height:1.08!important;letter-spacing:-.02em!important}
+  .page .phead h1 .alt{display:block;color:var(--ink)!important;font-weight:700!important;font-size:1em!important;letter-spacing:-.02em!important;margin-top:0!important}
+  .page .phead > div{margin:calc(var(--u)*55) 0 0 50%;max-width:calc(var(--u)*380)}
+  .page .phead .cap{font-weight:600!important;font-size:max(15px,calc(var(--u)*17))!important;line-height:1.3!important;text-indent:0!important;margin:0!important}
+  @media (max-width:700px){.page .phead{margin-left:0;margin-right:0}.page .phead > div{margin-left:0;margin-top:24px}}
+  .page .phead h1,.page .phead h1 .alt{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important}
+  .page .results{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-bottom:var(--block)}
+  .page .results img{aspect-ratio:1/1!important;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+  @media (max-width:700px){.page .results{grid-template-columns:1fr 1fr}}
+  .page .pnrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--block);align-items:start}
+  .page .pnrow img{aspect-ratio:1827/2576!important;object-fit:contain;box-shadow:0 0 0 1px var(--line)}
+  .pn-tile{background:#f2f1ec!important}
+  .pn-tile img{object-fit:contain!important;padding:calc(var(--u)*10) 0}
+  @media (max-width:700px){.page .pnrow{grid-template-columns:1fr}}
+  .page .tri.portrait img{aspect-ratio:3/4!important}
+  .page .full.video video{width:100%;display:block;aspect-ratio:864/576;object-fit:cover;background:#111}
+  .aboutrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap,calc(var(--u)*26));align-items:start;margin-bottom:var(--block,calc(var(--u)*80))}
+  .page .aboutimg img{aspect-ratio:853/1280!important;object-fit:cover}
+  .abouttext .cap{font-weight:600;font-size:max(15px,calc(var(--u)*17));line-height:1.3;text-indent:0;margin:0}
+  .abouttext .cap + .cap{margin-top:1em}
+  @media (max-width:700px){.aboutrow{grid-template-columns:1fr}}
+  .page.about .aboutrow{margin-left:calc((var(--side) - var(--u)*20)*-1);margin-right:calc((var(--side) - var(--u)*20)*-1)}
+  .page.about .phead{margin-bottom:calc(var(--u)*30)!important}
+  @media (max-width:700px){.page.about .aboutrow{margin-left:0;margin-right:0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="grp"><a class="chip" style="--h:var(--y)" href="#top">Kateryna Yevdoshenko</a><a class="chip" style="--h:var(--b)" href="#about">About me</a><a class="chip" style="--h:var(--p)" href="#contact">Contact</a></div>
+  <div class="grp"><a class="chip" style="--h:var(--o)" href="https://www.instagram.com/a.ght_/" target="_blank" rel="noopener">Instagram</a><a class="chip" style="--h:var(--g)" href="https://www.are.na/kateryna-yevdoshenko" target="_blank" rel="noopener">Are.na</a></div>
+</nav>
+
+<!-- ======================= HOME ======================= -->
+<main id="home">
+  <div class="heads" id="heads">
+    <button data-tab="projects" class="active">Projects</button>
+    <button data-tab="workshops">Workshops</button>
+  </div>
+
+  <div class="cols">
+    <section class="col active" id="projects">
+      <article class="item">
+        <a class="media slides" href="#heart" style="--h:var(--y)"><img class="on" src="img/p1a.jpg" alt="Stab-bound cover of Heart, Head, Life, Fate"><img src="img/heart-13.jpg" alt="" loading="lazy"><img src="img/heart-04.jpg" alt="" loading="lazy"><img src="img/heart-03.jpg" alt="" loading="lazy"><img src="img/heart-18.jpg" alt="" loading="lazy"><span class="open chip">Open project →</span><button class="count chip" style="--h:var(--y)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c1"><span>Publication</span><span class="r">Ukrainian / English</span></div>
+        <p class="cap ind">This photography project was inspired by Max Eulitz's book, <i>Notes on Living, Reflections on Ukraine Today</i>, and serves as a direct visual response to it. The work tells a poignant story of nature and the human experience, specifically navigated and understood through the profound lens of war and the realities of being a refugee.......</p>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#depth" style="--h:var(--p)"><img class="on" src="img/p2.jpg" alt="Fanned red acrylic sheets with laser-engraved stone imagery and haikus"><img src="img/depth-50.jpg" alt="" loading="lazy"><img src="img/depth-33.jpg" alt="" loading="lazy"><img src="img/depth-18.jpg" alt="" loading="lazy"><img src="img/depth-49.jpg" alt="" loading="lazy"><span class="open chip">Open project →</span><button class="count chip" style="--h:var(--p)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c2"><span>Acrylic · Laser engraving</span><span class="r">Geo Museum, Velp</span></div>
+        <p class="cap ind">A critical reflection on what a publication can be. It pushes traditional boundaries by combining acrylic and laser engraving with imagery of stones from the Geo Museum in Velp. These visual elements are intimately connected to original haikus, which we composed based on the speech of the museum guide.</p>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#type" style="--h:var(--g)"><img class="on" src="img/pt-a.jpg" alt="Type and Typography front cover"><img src="img/pt-b.jpg" alt="" loading="lazy"><img src="img/type-09.jpg" alt="" loading="lazy"><img src="img/type-07.jpg" alt="" loading="lazy"><img src="img/type-12.jpg" alt="" loading="lazy"><span class="open chip">Open project →</span><button class="count chip" style="--h:var(--g)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c6"><span>Publication · Experimental type</span><span class="r">Latin / Cyrillic</span></div>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#glory" style="--h:var(--o)"><img class="on" src="img/p3.jpg" alt="Blue and yellow riso leporellos"><img src="img/p3b.jpg" alt="" loading="lazy"><img src="img/gl-blue.jpg" alt="" loading="lazy"><img src="img/gl-yellow.jpg" alt="" loading="lazy"><img src="img/gl-hhwall.jpg" alt="" loading="lazy"><span class="open chip">Open project →</span><button class="count chip" style="--h:var(--o)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c3"><span>Riso print · Poster · Zine</span><span class="r">Euromaidan 2013–2014</span></div>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#photobook" style="--h:var(--b)"><img class="on" src="img/p4.jpg" alt="Dark stab-bound photobook cover"><img src="img/pb-rollei.jpg" alt="" loading="lazy"><img src="img/pb-swim.jpg" alt="" loading="lazy"><img src="img/pb-strip108.jpg" alt="" loading="lazy"><img src="img/p4b.jpg" alt="" loading="lazy"><span class="open chip">Open project →</span><button class="count chip" style="--h:var(--b)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c4"><span>Photobook</span><span class="r">162×260 mm · 128 pages</span></div>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#branches" style="--h:var(--v)"><img class="on" src="img/p5.jpg" alt="Portrait behind an orange grid fence"><img src="img/p5b.jpg" alt="" loading="lazy"><img src="img/rb-cover.jpg" alt="" loading="lazy"><img src="img/rb-lake.jpg" alt="" loading="lazy"><img src="img/rb-wire.jpg" alt="" loading="lazy"><span class="open chip">Open project →</span><button class="count chip" style="--h:var(--v)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c5"><span>Photobook</span><span class="r">Red · Teal</span></div>
+      </article>
+    </section>
+
+    <section class="col" id="workshops">
+      <article class="item">
+        <a class="media slides" href="#alphabet" style="--h:var(--v)"><img class="on" src="img/aw-wall.jpg" alt="The finished wall of letter fragments"><img src="img/aw-orange.jpg" alt="" loading="lazy"><img src="img/aw-circle.jpg" alt="" loading="lazy"><img src="img/aw-collage.jpg" alt="" loading="lazy"><img src="img/aw-group.jpg" alt="" loading="lazy"><span class="open chip">Open workshop →</span><button class="count chip" style="--h:var(--v)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c5"><span>530 Type Club · Collage · Letters</span></div>
+      </article>
+      <article class="item">
+        <a class="media" href="#punctuation" style="--h:var(--o)"><img src="img/pn-results.jpg" alt="Punched sheets spread over the workshop table"><span class="open chip">Open workshop →</span></a>
+        <div class="band c3"><span>530 Type Club · Paper · Hole punch</span></div>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#tea" style="--h:var(--g)"><img class="on" src="img/w1a.jpg" alt="Participants seated on the floor around a low tea table"><img src="img/w1b.jpg" alt="" loading="lazy"><img src="img/tc-pour.jpg" alt="" loading="lazy"><img src="img/tc-tray.jpg" alt="" loading="lazy"><span class="open chip">Open workshop →</span><button class="count chip" style="--h:var(--g)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c6"><span>Tea ceremony · Meditation</span><span class="r">2 h · 20 participants</span></div>
+        <p class="cap">Facilitated a two-hour tea ceremony and mindfulness workshop for 20 participants. The session blended the art and tasting of diverse teas with mindful brewing techniques, concluding with a grounding 25-minute guided meditation.</p>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#beach" style="--h:var(--y)"><img class="on" src="img/by-smile.jpg" alt="Five people raising tea cups on a sunny deck"><img src="img/by-pour.jpg" alt="" loading="lazy"><img src="img/by-top.jpg" alt="" loading="lazy"><span class="open chip">Open workshop →</span><button class="count chip" style="--h:var(--y)" aria-label="Next image">1 / 3</button></a>
+        <div class="band c1"><span>Beach yoga · Tea ceremony</span><span class="r">Spanish coast</span></div>
+        <p class="cap">Guided beach yoga and a traditional Chinese tea ceremony on the Spanish coast.</p>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#letters" style="--h:var(--p)"><img class="on" src="img/w3.jpg" alt="Two people beside giant cardboard letters in front of a projection"><img src="img/hl-present.jpg" alt="" loading="lazy"><img src="img/hl-c-food.jpg" alt="" loading="lazy"><img src="img/hl-c-sea.jpg" alt="" loading="lazy"><img src="img/hl-circle.jpg" alt="" loading="lazy"><span class="open chip">Open workshop →</span><button class="count chip" style="--h:var(--p)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c2"><span>Collage · Cardboard letters</span><span class="r">MBO students</span></div>
+        <p class="cap ind">Huge letters/Collage workshop for MBO student guided together with Jonas <a class="chip" style="--h:var(--p);background:none" href="https://www.instagram.com/jonasriemersma/" target="_blank" rel="noopener">@jonasriemersma</a> and <a class="chip" style="--h:var(--p);background:none" href="https://www.instagram.com/glitterkraai/" target="_blank" rel="noopener">@glitterkraai</a><br>I (2.64m) K (2.17m) EA (3.04m)</p>
+      </article>
+      <article class="item">
+        <div class="pair lbx"><img src="img/w4a.jpg" alt="Blue poster: Neurographic art therapy workshop, Rietveld 1.24, 17:00, 16.03.2026" loading="lazy"><img src="img/w4b.jpg" alt="Green poster: Tea Ceremony workshop, 18:00, ArtEZ 1.24, 02 March" loading="lazy"></div>
+        <div class="band c3"><span>Posters</span><span class="r">Rietveld · ArtEZ</span></div>
+      </article>
+      <article class="item">
+        <a class="media slides" href="#neuro" style="--h:var(--b)"><img class="on" src="img/w5.jpg" alt="Student drawing flowing black neurographic lines at a table"><img src="img/ng-rainbow.jpg" alt="" loading="lazy"><img src="img/ng-blue.jpg" alt="" loading="lazy"><img src="img/ng-bw4.jpg" alt="" loading="lazy"><img src="img/ng-warm.jpg" alt="" loading="lazy"><span class="open chip">Open workshop →</span><button class="count chip" style="--h:var(--b)" aria-label="Next image">1 / 5</button></a>
+        <div class="band c4"><span>Neurographic art therapy</span><span class="r">Rietveld</span></div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<!-- ======================= PROJECT PAGES ======================= -->
+<section class="page" data-page="heart" data-title="Heart, Head, Life, Fate" hidden>
+  <header class="phead"><h1>Heart, Head, Life, Fate<span class="alt">Серце, Голова, Життя, Доля</span></h1>
+    <div><div class="band c1"><span>Publication</span><span class="r">Ukrainian / English</span></div><p class="cap ind">This photography project was inspired by Max Eulitz's book, <i>Notes on Living, Reflections on Ukraine Today</i>, and serves as a direct visual response to it. The work tells a poignant story of nature and the human experience, specifically navigated and understood through the profound lens of war and the realities of being a refugee.......</p></div></header>
+  <figure class="full"><img src="img/heart-13.jpg" alt="Open book: I start every day with two empty hands, next to the cover" loading="lazy"></figure>
+  <div class="stagger"><figure><img src="img/heart-06.jpg" alt="Stab-bound cover on white" loading="lazy"></figure><figure><img src="img/heart-04.jpg" alt="Spread: The hand follows the heart" loading="lazy"></figure></div>
+  <p class="quote">I start every day with <mark>two empty hands</mark></p>
+  <div class="strip-wrap"><div class="strip"><figure><img src="img/heart-02.jpg" alt="Spread with The Rascette palmistry hand" loading="lazy"></figure><figure><img src="img/heart-03.jpg" alt="Spread with a grid of heart-shaped hands" loading="lazy"></figure><figure><img src="img/heart-05.jpg" alt="Spread: The hand follows the heart" loading="lazy"></figure><figure><img src="img/heart-07.jpg" alt="Spread: Gesture of moral support" loading="lazy"></figure><figure><img src="img/heart-08.jpg" alt="Spread with physiognomical caricature painting" loading="lazy"></figure><figure><img src="img/heart-09.jpg" alt="Spread with physiognomy engravings" loading="lazy"></figure><figure><img src="img/heart-01.jpg" alt="Spread: Lines of hands don’t make destiny" loading="lazy"></figure></div>
+    <div class="strip-nav"><span></span><div class="btns"><button class="chip sp" style="--h:var(--p)">←</button><button class="chip sn" style="--h:var(--g)">→</button></div></div></div>
+  <div class="mosaic"><figure><img src="img/heart-12.jpg" alt="Cover close-up with binding" loading="lazy"></figure><figure><img src="img/heart-10.jpg" alt="Close-up of text and owl engraving" loading="lazy"></figure><figure><img src="img/heart-11.jpg" alt="Close-up of the bilingual opening page" loading="lazy"></figure></div>
+  <div class="off mid"><figure><img src="img/heart-15.jpg" alt="Spread: fear, disgust, contempt and an engraved hand" loading="lazy"></figure></div>
+  <p class="quote r" style="--hl:var(--p)">“Lines of hands don’t make destiny, <mark>labor of hands does.</mark>”</p>
+  <div class="stagger"><figure><img src="img/heart-16.jpg" alt="Footnotes spread" loading="lazy"></figure><figure><img src="img/heart-17.jpg" alt="Footnotes spread with a peace-sign hand" loading="lazy"></figure></div>
+  <div class="off r"><figure><img src="img/heart-14.jpg" alt="Cover with loose binding thread" loading="lazy"></figure></div>
+  <figure class="full dark"><img src="img/heart-18.jpg" alt="Hands flipping through the book on a dark table" loading="lazy"></figure>
+</section>
+
+<section class="page" data-page="depth" data-title="Depth" hidden>
+  <header class="phead"><h1>Depth</h1>
+    <div><div class="band c2"><span>Acrylic · Laser engraving</span><span class="r">Geo Museum, Velp</span></div><p class="cap ind">A critical reflection on what a publication can be. It pushes traditional boundaries by combining acrylic and laser engraving with imagery of stones from the Geo Museum in Velp. These visual elements are intimately connected to original haikus, which we composed based on the speech of the museum guide.</p></div></header>
+  <figure class="full"><img src="img/depth-50.jpg" alt="Plates and ring-bound sheets on a metal table" loading="lazy"></figure>
+  <div class="tri"><figure><img src="img/depth-29.jpg" alt="Fanned red acrylic sheets" loading="lazy"><figcaption>No, I don't I love this one.
+I do love this one.
+I love this one,
+but I do love this one more because I love the color more.
+You chose it because you liked it at some point, right.</figcaption></figure><figure><img src="img/depth-33.jpg" alt="Hand turning yellow acrylic pages" loading="lazy"><figcaption>A certain color stones
+Have a certain color
+We know where it came from
+But not It's a little place</figcaption></figure><figure><img src="img/depth-18.jpg" alt="Scattered blue acrylic sheets" loading="lazy"><figcaption>It's stones,
+Rocks,
+Stones, like coal,
+But you can see the remains of ferns and
+leaves of ferns.</figcaption></figure></div>
+  <p class="quote" style="--hl:var(--o)">But the <mark>salt</mark> is too deep, the <mark>oil</mark> is too deep, and the <mark>coal</mark> isn’t burning very good.</p>
+  <div class="off r"><figure><img src="img/depth-49.jpg" alt="The publication on a trestle table" loading="lazy"></figure></div>
+  <div class="tri"><figure><img src="img/depth-32.jpg" alt="Yellow sheets on a ring" loading="lazy"><figcaption>The stands are falling down in the mud
+They go under the ash
+There is no oxygen with it
+And then
+It Dissolves.</figcaption></figure><figure><img src="img/depth-30.jpg" alt="Overlapping red engraved acrylic" loading="lazy"><figcaption>Every day, we do
+I work three days every day
+We have work.
+Computers must be up and running.</figcaption></figure><figure><img src="img/depth-24.jpg" alt="Orange-red engraved plate" loading="lazy"><figcaption>We have a lot of things we have sold.
+We can earn; we have oil,
+we can earn,
+we have coals,
+we can earn,
+but the salt is too deep,
+the oil is too deep,
+and the coal isn't burning very good.
+It's nothing.</figcaption></figure></div>
+  <div class="strip-wrap"><div class="strip"><figure><img src="img/depth-19.jpg" alt="Blue sheets close-up" loading="lazy"></figure><figure><img src="img/depth-20.jpg" alt="Blue sheets detail" loading="lazy"></figure><figure><img src="img/depth-26.jpg" alt="Hand holding red sheets" loading="lazy"></figure><figure><img src="img/depth-25.jpg" alt="Stacked red block" loading="lazy"></figure><figure><img src="img/depth-27.jpg" alt="Red sheets fanned" loading="lazy"></figure><figure><img src="img/depth-31.jpg" alt="Yellow sheets fanned" loading="lazy"></figure></div>
+    <div class="strip-nav"><span></span><div class="btns"><button class="chip sp" style="--h:var(--p)">←</button><button class="chip sn" style="--h:var(--g)">→</button></div></div></div>
+  <p class="quote r" style="--hl:var(--b)">It’s stones, rocks, <mark>stones, like coal</mark></p>
+  <figure class="full"><img src="img/depth-51.jpg" alt="Exhibition room with publications on tables" loading="lazy"></figure>
+</section>
+
+<section class="page" data-page="type" data-title="ABCDWXYZ" hidden>
+  <header class="phead"><h1>ABCDWXYZ</h1>
+    <div><div class="band c6"><span>Publication · Experimental type</span><span class="r">Latin / Cyrillic</span></div></div></header>
+  <div class="tilt"><figure><img src="img/type-01.jpg" alt="Front cover with the letters A B C D" loading="lazy"></figure><figure><img src="img/type-02.jpg" alt="Back cover with the letters X Y Z" loading="lazy"></figure></div>
+  <div class="split"><div class="stick">A<br>B<br>C<br>D</div><div class="imgs"><figure><img src="img/type-09.jpg" alt="Spread: A+ BCD and Latin and Cyrillic alphabets" loading="lazy"></figure><figure><img src="img/type-03.jpg" alt="Spread: Readability of the text, Type" loading="lazy"></figure><figure><img src="img/type-08.jpg" alt="Hands turning a dotted page to a halftone A" loading="lazy"></figure></div></div>
+  <p class="quote mono" style="margin-bottom:calc(var(--u)*20)">page <mark style="background:var(--y)">by</mark> page</p>
+  <div class="scans"><figure><img src="img/scan-01.jpg" alt="Scan: How to cut it, repeated and sliced" loading="lazy"></figure><figure><img src="img/scan-02.jpg" alt="Scan: TYPOGRAPHY letters scattered" loading="lazy"></figure><figure><img src="img/scan-05.jpg" alt="Scan: Question mark and exclamation mark on lined ground" loading="lazy"></figure><figure><img src="img/scan-06.jpg" alt="Scan: Exclamation marks over grey question marks" loading="lazy"></figure><figure><img src="img/scan-10.jpg" alt="Scan: Word repeated until it blurs" loading="lazy"></figure><figure><img src="img/scan-11.jpg" alt="Scan: Outlined A A A over a black A" loading="lazy"></figure></div>
+  <div class="grid4"><figure><img src="img/type-06.jpg" alt="FEP spread with overlapping letters" loading="lazy"></figure><figure><img src="img/type-10.jpg" alt="b and p built from circles and bars" loading="lazy"></figure><figure><img src="img/type-12.jpg" alt="Repeating M pattern spread" loading="lazy"></figure><figure><img src="img/type-13.jpg" alt="Grey layered M shapes" loading="lazy"></figure></div>
+  <p class="quote mono">W/RD W/TH/T <mark style="background:var(--g)">V/W/LS</mark></p>
+  <div class="stagger"><figure><img src="img/type-17.jpg" alt="W/RD W/TH/T V/W/LS spread standing" loading="lazy"></figure><figure><img src="img/type-16.jpg" alt="FONT MATE spread standing" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/type-07.jpg" alt="Hands holding a spread of giant black X Y Z M letters" loading="lazy"></figure>
+  <div class="off r"><figure><img src="img/type-14.jpg" alt="Black and white cut shapes spread, held" loading="lazy"></figure></div>
+</section>
+
+
+
+<section class="page" data-page="glory" data-title="Glory to Ukraine!" hidden>
+  <header class="phead"><h1>Glory to Ukraine!<span class="alt">Glory to the heroes!</span></h1>
+    <div><div class="band c3"><span>Riso print · Poster · Zine</span><span class="r">Euromaidan 2013–2014</span></div></div></header>
+  <figure class="full "><img src="img/gl-scatter.jpg" alt="Blue and yellow riso-printed leporellos scattered on a table" loading="lazy"></figure>
+  <div class="duo"><figure><img src="img/gl-blue.jpg" alt="Spread 01–02 printed in blue" loading="lazy"></figure><figure><img src="img/gl-yellow.jpg" alt="Spread 03–04 printed in yellow" loading="lazy"></figure></div>
+  <p class="quote"><mark style="background:var(--b)">Glory to Ukraine!</mark><br><mark style="background:var(--y)">Glory to the heroes!</mark></p>
+  <div class="strip-wrap"><div class="strip"><figure><img src="img/gl-sideB.jpg" alt="Leporello unfolded: sections 05–07 and the cover" loading="lazy"></figure><figure><img src="img/gl-sideA.jpg" alt="Leporello unfolded: sections 01–04" loading="lazy"></figure><figure><img src="img/gl-poster.jpg" alt="Full sheet unfolded as a poster" loading="lazy"></figure></div>
+    <div class="strip-nav"><span></span><div class="btns"><button class="chip sp" style="--h:var(--p)">←</button><button class="chip sn" style="--h:var(--g)">→</button></div></div></div>
+  <div class="two"><figure><img src="img/gl-fanblue.jpg" alt="Blue covers fanned out" loading="lazy"></figure><figure><img src="img/gl-fanwhite.jpg" alt="Black-and-white covers fanned out" loading="lazy"></figure></div>
+  <div class="mosaic"><figure><img src="img/gl-hhwall.jpg" alt="Heavenly Hundred poster in yellow to blue" loading="lazy"></figure><figure><img src="img/gl-hh.jpg" alt="Heavenly Hundred portrait grid, close-up" loading="lazy"></figure><figure><img src="img/gl-hands.jpg" alt="Hands unfolding the leporello to the portrait side" loading="lazy"></figure></div>
+  <figure class="full "><img src="img/gl-wall.jpg" alt="Exhibition wall with posters and leporellos on a shelf" loading="lazy"></figure>
+  <div class="off r"><figure><img src="img/gl-stand.jpg" alt="Blue leporellos standing in an acrylic display" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="photobook" data-title="Sanne Sannes Archive" hidden>
+  <header class="phead"><h1>Sanne Sannes Archive</h1>
+    <div><div class="band c4"><span>Photobook</span><span class="r">162×260 mm · 128 pages</span></div></div></header>
+  <figure class="full "><img src="img/pb-rollei.jpg" alt="Spread: self-portrait with a Rolleicord camera opposite the dark cover" loading="lazy"></figure>
+  <div class="mosaic"><figure><img src="img/pb-swim.jpg" alt="Spread: swimmer in a lake with a column of small photographs" loading="lazy"></figure><figure><img src="img/pb-cover.jpg" alt="Stab-bound dark cover" loading="lazy"></figure><figure><img src="img/pb-colophon.jpg" alt="Colophon: designed by Kateryna Yevdoshenko, 162×260 mm, 128 pages, Lessebo Design White" loading="lazy"></figure></div>
+  <p class="quote mono">162 × 260 mm · <mark style="background:var(--b)">128 pages</mark></p>
+  <div class="film"><figure><img src="img/pb-strip108.jpg" alt="Spread 108–109: film strip of photographs across white pages" loading="lazy"></figure><figure><img src="img/pb-strip116.jpg" alt="Spread 116–117: film strip of portraits" loading="lazy"></figure><figure><img src="img/pb-p35.jpg" alt="Spread with a full-bleed portrait and a column of photographs" loading="lazy"></figure></div>
+  <div class="stagger"><figure><img src="img/pb-fern.jpg" alt="Close-up: fern shadows across a face" loading="lazy"></figure><figure><img src="img/pb-halftone.jpg" alt="Coarse halftone spread on white" loading="lazy"></figure></div>
+  <div class="tri"><figure><img src="img/pb-arms.jpg" alt="Dark spread of arms and shoulder" loading="lazy"></figure><figure><img src="img/pb-smoke.jpg" alt="Spread: smoking woman and a man" loading="lazy"></figure><figure><img src="img/pb-grass.jpg" alt="Spread: figure lying in grass" loading="lazy"></figure></div>
+  <div class="off mid"><figure><img src="img/pb-grid92.jpg" alt="Spread 92–93: grid of small photographs" loading="lazy"></figure></div>
+  <div class="two"><figure><img src="img/pb-flip.jpg" alt="Hand flipping through the pages" loading="lazy"></figure><figure><img src="img/pb-p99.jpg" alt="Page 99 turning" loading="lazy"></figure></div>
+  <div class="off r"><figure><img src="img/pb-body.jpg" alt="Dark spread of a body in soft light" loading="lazy"></figure></div>
+  <figure class="full "><img src="img/pb-index.jpg" alt="Spread 126–127: numbered index of all 128 pages" loading="lazy"></figure>
+  <div class="off"><figure><img src="img/pb-held.jpg" alt="Hands holding the book open" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="branches" data-title="Is it the end of the world?" hidden>
+  <header class="phead"><h1>Is it the end of the world?</h1>
+    <div><div class="band c5"><span>Photobook</span><span class="r">Red · Teal</span></div></div></header>
+  <figure class="full"><img src="img/rb-cover.jpg" alt="Terracotta cover with a map outline" loading="lazy"></figure>
+  <div class="two"><figure><img src="img/rb-wire.jpg" alt="Barbed-wire fence spread in red" loading="lazy"></figure><figure><img src="img/rb-trees.jpg" alt="Orange sky, trees and fence posts" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/rb-grid.jpg" alt="Portrait behind an orange grid fence" loading="lazy"></figure>
+  <div class="tri"><figure><img src="img/rb-lake.jpg" alt="Orange lake with a folding chair on the shore" loading="lazy"></figure><figure><img src="img/rb-teal.jpg" alt="Teal window shadow and branches" loading="lazy"></figure><figure><img src="img/rb-forest.jpg" alt="Red forest with a light leak" loading="lazy"></figure></div>
+  <div class="stagger"><figure><img src="img/rb-read.jpg" alt="Hands holding a book in front of a face" loading="lazy"></figure><figure><img src="img/rb-tire.jpg" alt="Jeans standing on a tyre by a rail" loading="lazy"></figure></div>
+  <div class="off r"><figure><img src="img/rb-bamboo.jpg" alt="Bamboo and a blue-painted plank" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="letters" data-title="Huge Letters / Collage" hidden>
+  <header class="phead"><h1>Huge Letters / Collage<span class="alt">workshop for MBO students</span></h1>
+    <div><div class="band c2"><span>Collage · Cardboard letters</span><span class="r">I 2.64 m · K 2.17 m · EA 3.04 m</span></div>
+    <p class="cap ind">Huge letters/Collage workshop for MBO student guided together with Jonas <a class="chip" style="--h:var(--p);background:none" href="https://www.instagram.com/jonasriemersma/" target="_blank" rel="noopener">@jonasriemersma</a> and <a class="chip" style="--h:var(--p);background:none" href="https://www.instagram.com/glitterkraai/" target="_blank" rel="noopener">@glitterkraai</a></p></div></header>
+  <figure class="full"><img src="img/hl-present.jpg" alt="Presenting the cardboard I and K in front of the projected Hollywood sign" loading="lazy"></figure>
+  <div class="tri"><figure><img src="img/hl-talk.jpg" alt="Students talking around a table" loading="lazy"></figure><figure><img src="img/hl-table.jpg" alt="Collage table covered in magazines" loading="lazy"></figure><figure><img src="img/hl-build.jpg" alt="Measuring the cardboard A" loading="lazy"></figure></div>
+  <p class="quote" style="--hl:var(--p)">I <mark>2.64 m</mark> · K <mark>2.17 m</mark> · EA <mark>3.04 m</mark></p>
+  <div class="two"><figure><img src="img/hl-c-food.jpg" alt="Collage: Optimel, Amstel, bread and pink strips" loading="lazy"></figure><figure><img src="img/hl-c-ibiza.jpg" alt="Collage: OP IBIZA with stapled fabric and mesh" loading="lazy"></figure></div>
+  <div class="two"><figure><img src="img/hl-c-home.jpg" alt="Collage: Hier genieten we, dried flowers and a door" loading="lazy"></figure><figure><img src="img/hl-c-sea.jpg" alt="Collage: underwater scene with cut-paper fish" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/hl-circle.jpg" alt="Students standing between the finished letters" loading="lazy"></figure>
+  <div class="off r"><figure><img src="img/hl-selfie.jpg" alt="Group selfie with the letters" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="neuro" data-title="Neurographic Art Therapy" hidden>
+  <header class="phead"><h1>Neurographic Art Therapy<span class="alt">workshop, Rietveld 1.24, 16.03.2026</span></h1>
+    <div><div class="band c4"><span>Marker · Watercolour</span><span class="r">Rietveld</span></div></div></header>
+  <div class="posterrow"><figure class="poster"><img src="img/ng-poster.jpg" alt="Blue poster: Neurographic art therapy workshop, Rietveld 1.24, 17:00, 16.03.2026" loading="lazy"></figure><div class="stack"><figure><img src="img/ng-draw.jpg" alt="Student drawing a neurographic line pattern" loading="lazy"></figure><figure><img src="img/ng-close.jpg" alt="Rounding the line crossings, close-up" loading="lazy"></figure></div></div>
+  <p class="quote" style="--hl:var(--b)">draw one line, <mark style="color:#fff">round every crossing</mark></p>
+  <div class="tri"><figure><img src="img/ng-bw1.jpg" alt="Black marker drawing on white" loading="lazy"></figure><figure><img src="img/ng-kraft.jpg" alt="Marker drawing on kraft paper" loading="lazy"></figure><figure><img src="img/ng-bw2.jpg" alt="Fine-line drawing, dense web" loading="lazy"></figure></div>
+  <div class="stagger"><figure><img src="img/ng-bw3.jpg" alt="Bold crossings on white" loading="lazy"></figure><figure><img src="img/ng-bw4.jpg" alt="Thick framed line drawing" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/ng-rainbow.jpg" alt="Watercolour-filled drawing in every colour" loading="lazy"></figure>
+  <div class="tri"><figure><img src="img/ng-blue.jpg" alt="Drawing filled with blue watercolour" loading="lazy"></figure><figure><img src="img/ng-warm.jpg" alt="Drawing in pink, orange and yellow" loading="lazy"></figure><figure><img src="img/ng-multi.jpg" alt="Drawing with bright colour shapes" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="alphabet" data-title="Alphabet Wall" style="--pc:var(--v)" hidden>
+  <header class="phead"><h1>Alphabet Wall<span class="alt">530 Type Club workshop</span></h1>
+    <div><div class="band c5"><span>530 Type Club · Collage · Letters</span></div></div></header>
+  <figure class="full"><img src="img/aw-wall.jpg" alt="The finished wall of letter fragments" loading="lazy"></figure>
+  <figure class="full video"><video src="img/aw-wall.mp4" poster="img/aw-wall-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Timelapse of the letter wall being put up"></video></figure>
+  <div class="tri"><figure><img src="img/aw-orange.jpg" alt="Drawing a letter in orange, yellow and purple marker" loading="lazy"></figure><figure><img src="img/aw-graphic.jpg" alt="Filling a letter with the word GRAPHIC" loading="lazy"></figure><figure><img src="img/aw-stamp.jpg" alt="Stamping triangles in pink and purple" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/aw-circle.jpg" alt="Participants of all ages working around one table" loading="lazy"></figure>
+  <div class="two"><figure><img src="img/aw-collage.jpg" alt="Glitter paper, yarn and tissue on a letter" loading="lazy"></figure><figure><img src="img/aw-hands.jpg" alt="Materials spread across the table" loading="lazy"></figure></div>
+  <div class="stagger"><figure><img src="img/aw-boy.jpg" alt="A young participant gluing yarn" loading="lazy"></figure><figure><img src="img/aw-mixed.jpg" alt="Collage work at a shared table" loading="lazy"></figure></div>
+  <div class="two"><figure><img src="img/aw-room.jpg" alt="The workshop room" loading="lazy"></figure><figure><img src="img/aw-side.jpg" alt="Choosing paper and markers" loading="lazy"></figure></div>
+  <div class="results"><figure><img src="img/aw-res1.jpg" alt="Collage letter fragment: pink dots and black curve" loading="lazy"></figure><figure><img src="img/aw-res2.jpg" alt="Drawn letter fragment with teeth" loading="lazy"></figure><figure><img src="img/aw-res3.jpg" alt="Blue and purple collage letter fragment" loading="lazy"></figure><figure><img src="img/aw-res4.jpg" alt="Stars and a yellow face" loading="lazy"></figure><figure><img src="img/aw-res5.jpg" alt="Purple pattern band and orange flower corner" loading="lazy"></figure><figure><img src="img/aw-res6.jpg" alt="Scribbled letter fragment in bright marker" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/aw-group.jpg" alt="The organisers in front of the finished wall" loading="lazy"></figure>
+</section>
+
+<section class="page" data-page="punctuation" data-title="Punctuation" hidden>
+  <header class="phead"><h1>Punctuation<span class="alt">530 Type Club workshop</span></h1>
+    <div><div class="band c3"><span>530 Type Club · Paper · Hole punch</span></div></div></header>
+  <figure class="full"><img src="img/pn-over.jpg" alt="Participants punching and drawing around the table" loading="lazy"></figure>
+  <div class="tri portrait"><figure><img src="img/pn-show.jpg" alt="Showing an example sheet" loading="lazy"></figure><figure><img src="img/pn-top.jpg" alt="The table from above" loading="lazy"></figure><figure><img src="img/pn-draw.jpg" alt="Drawing over punched sheets" loading="lazy"></figure></div>
+  <div class="two"><figure><img src="img/pn-punch.jpg" alt="Hands at the hole punches" loading="lazy"></figure><figure><img src="img/pn-results.jpg" alt="Punched sheets spread over the table" loading="lazy"></figure></div>
+  <div class="stagger"><figure><img src="img/pn-room.jpg" alt="Working by the window" loading="lazy"></figure><figure><img src="img/pn-group.jpg" alt="Sharing out paper" loading="lazy"></figure></div>
+  <figure class="full"><img src="img/pn-dusk.jpg" alt="The workshop at dusk" loading="lazy"></figure>
+  <div class="pnrow"><figure><img src="img/pn-build.gif" alt="Animation: punched sheets layered one by one into a composition"></figure><figure><img src="img/pn-final.jpg" alt="Final layered composition of punched paper sheets" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="tea" data-title="Tea Ceremony &amp; Mindfulness" hidden>
+  <header class="phead"><h1>Tea Ceremony &amp; Mindfulness<span class="alt">workshop, ArtEZ 1.24</span></h1>
+    <div><div class="band c6"><span>Tea ceremony · Meditation</span><span class="r">2 h · 20 participants</span></div>
+    <p class="cap">Facilitated a two-hour tea ceremony and mindfulness workshop for 20 participants. The session blended the art and tasting of diverse teas with mindful brewing techniques, concluding with a grounding 25-minute guided meditation.</p></div></header>
+  <figure class="full"><img src="img/tc-pour.jpg" alt="Pouring tea for a circle of participants on the floor" loading="lazy"></figure>
+  <div class="posterrow"><figure class="poster"><img src="img/w4b.jpg" alt="Green poster: Tea Ceremony workshop, 18:00, ArtEZ 1.24, 02 March" loading="lazy"></figure><div class="stack"><figure><img src="img/tc-tray.jpg" alt="Tea tray from above with crystals and a celadon teapot" loading="lazy"></figure><figure><img src="img/tc-cups.jpg" alt="Empty cups on a hexagonal board" loading="lazy"></figure></div></div>
+  <div class="tri"><figure><img src="img/tc-sniff.jpg" alt="Smelling the tea, the group in a circle" loading="lazy"></figure><figure><img src="img/tc-circle.jpg" alt="Sitting in a circle around the tea table" loading="lazy"></figure><figure><img src="img/tc-laugh.jpg" alt="Laughing between cups" loading="lazy"></figure></div>
+  <div class="stagger"><figure><img src="img/tc-stretch.jpg" alt="Stretching together before the ceremony" loading="lazy"></figure><figure><img src="img/tc-group.jpg" alt="The full circle, seen from behind" loading="lazy"></figure></div>
+  <div class="off r"><figure><img src="img/tc-trayfilm.jpg" alt="Tea tray in candlelight, on film" loading="lazy"></figure></div>
+</section>
+
+<section class="page" data-page="beach" data-title="Beach Yoga &amp; Tea" hidden>
+  <header class="phead"><h1>Beach Yoga &amp; Tea<span class="alt">Spanish coast</span></h1>
+    <div><div class="band c1"><span>Beach yoga · Tea ceremony</span><span class="r">Spanish coast</span></div>
+    <p class="cap">Guided beach yoga and a traditional Chinese tea ceremony on the Spanish coast.</p></div></header>
+  <figure class="full"><img src="img/by-smile.jpg" alt="Five people raising tea cups on a sunny deck" loading="lazy"></figure>
+  <div class="stagger"><figure><img src="img/by-pour.jpg" alt="Pouring hot water from a green bottle" loading="lazy"></figure><figure><img src="img/by-top.jpg" alt="Tea tray between yoga mats, from above" loading="lazy"></figure></div>
+</section>
+
+<section class="page about" data-page="about" data-title="About me" hidden>
+  <header class="phead"><h1>About me</h1></header>
+  <div class="aboutrow"><figure class="aboutimg"><img src="img/about-kate.jpg" alt="Portrait of Kateryna Yevdoshenko"></figure>
+  <div class="abouttext"><p class="cap">I am Kateryna Yevdoshenko, a graphic designer studying at ArtEZ University of the Arts in Arnhem. Anchored in printed matter, book design, and analogue formats, my practice explores education, activism, and cultural dialogue.</p><p class="cap">I approach design as a collaborative tool to unravel complex social realities—transforming deep research into tangible objects, workshops, and gatherings that challenge assumptions and invite honest conversation.</p></div></div>
+</section>
+
+<div class="page pnav-wrap" id="pnav" hidden style="padding-top:0">
+  <div class="pnav"><a class="chip" id="prev" style="--h:var(--y)" href="#">← Previous</a><a class="chip" style="--h:var(--p)" href="#top">All projects</a><a class="chip" id="next" style="--h:var(--g)" href="#">Next →</a></div>
+</div>
+
+<!-- ======================= FOOTER ======================= -->
+<footer id="contact">
+  <div class="row"><div>Kateryna Yevdoshenko</div><div>Arnhem, The Netherlands</div></div>
+  <div class="row rule"><div>Contact</div><div>
+    <a class="chip" style="--h:var(--y);background:none" href="mailto:ka.evdoshenko@gmail.com">ka.evdoshenko@gmail.com</a>
+    <a class="chip" style="--h:var(--o);background:none" href="https://www.instagram.com/a.ght_/" target="_blank" rel="noopener">inst: a.ght_</a>
+    <a class="chip" style="--h:var(--g);background:none" href="https://www.are.na/kateryna-yevdoshenko" target="_blank" rel="noopener">are.na: kateryna-yevdoshenko</a>
+  </div></div>
+  <div class="gap"></div>
+  <div class="row"><div>© 2026</div><div>All Rights Reserved</div></div>
+  <div class="row rule last"><div>Kateryna Yevdoshenko Portfolio</div><div></div></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x chip" id="lbx" style="--h:var(--p)">Close</button>
+  <img id="lbimg" alt="">
+  <div class="bar"><span class="cap2" id="lbcap"></span><span class="nav2"><button class="chip" id="lbp" style="--h:var(--b)">←</button><button class="chip" id="lbn" style="--h:var(--g)">→</button></span></div>
+</div>
+
+<script>
+(function(){
+  var home=document.getElementById('home'), pages=[].slice.call(document.querySelectorAll('.page[data-page]')),
+      order=pages.filter(function(p){return p.dataset.page!=='about'}).map(function(p){return p.dataset.page}), pnav=document.getElementById('pnav');
+
+  // ---- reveal on scroll
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -6% 0px'}) : null;
+  document.querySelectorAll('.item, .page figure').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+
+  // ---- slideshows
+  document.querySelectorAll('.slides').forEach(function(s){
+    var imgs=s.querySelectorAll('img'), c=s.querySelector('.count'), i=0, hover=false;
+    function go(n){ imgs[i].classList.remove('on'); i=(n+imgs.length)%imgs.length; imgs[i].classList.add('on'); c.textContent=(i+1)+' / '+imgs.length; }
+    s.addEventListener('mouseenter',function(){hover=true}); s.addEventListener('mouseleave',function(){hover=false});
+    c.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); go(i+1); });
+    setInterval(function(){ if(!hover) go(i+1); },4000);
+  });
+
+
+  // keep sticky headings directly under the nav bar
+  function setNavH(){ document.documentElement.style.setProperty('--navh', document.querySelector('nav').offsetHeight+'px'); }
+  addEventListener('resize',setNavH); setNavH(); if(document.fonts) document.fonts.ready.then(setNavH);
+
+
+  // hide the top bar when scrolling down, bring it back when scrolling up
+  (function(){
+    var nav=document.querySelector('nav'), lastY=window.scrollY;
+    addEventListener('scroll',function(){
+      var y=window.scrollY, down=y>lastY && y>80;
+      if(Math.abs(y-lastY)<4) return;
+      nav.classList.toggle('hide',down); document.body.classList.toggle('navhidden',down);
+      lastY=y;
+    },{passive:true});
+  })();
+
+  // ---- sticky headings shrink
+  var heads=document.getElementById('heads');
+  function onScroll(){ heads.classList.toggle('small', window.scrollY>140); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // ---- mobile tabs
+  heads.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(matchMedia('(min-width:701px)').matches) return;
+      heads.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});
+      document.querySelectorAll('.col').forEach(function(c){c.classList.toggle('active',c.id===b.dataset.tab)});
+      document.querySelectorAll('.col.active .item').forEach(function(el){el.classList.add('in')});
+      window.scrollTo(0,0);
+    });
+  });
+
+  // ---- router: #depth, #heart … open a project page; anything else is home
+  var lastHomeY=0, current='';
+  function route(){
+    var h=location.hash.slice(1);
+    if(h==='contact'){ document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return; }
+    var isAbout=h==='about', isPage=order.indexOf(h)>-1||isAbout;
+    if(!isPage && current===''){ if(h==='top') window.scrollTo({top:0,behavior:'smooth'}); return; }
+    if(current==='' && isPage) lastHomeY=window.scrollY;
+    home.hidden=isPage; pnav.hidden=!isPage||isAbout;
+    pages.forEach(function(p){ p.hidden=p.dataset.page!==h; });
+    if(isAbout){ document.title='About me — Kateryna Yevdoshenko'; window.scrollTo(0,0); }
+    else if(isPage){
+      var k=order.indexOf(h);
+      document.getElementById('prev').href='#'+order[(k-1+order.length)%order.length];
+      document.getElementById('next').href='#'+order[(k+1)%order.length];
+      document.title=pages[k].dataset.title+' — Kateryna Yevdoshenko';
+      window.scrollTo(0,0);
+    } else {
+      document.title='Kateryna Yevdoshenko';
+      window.scrollTo(0, h==='top'?0:lastHomeY);
+    }
+    current=isPage?h:'';
+  }
+  addEventListener('hashchange',route); route();
+
+
+  // ---- strips: arrows, keys, drag
+  document.querySelectorAll('.strip-wrap').forEach(function(w){
+    var st=w.querySelector('.strip'), step=function(d){ st.scrollBy({left:d*st.clientWidth*.6,behavior:'smooth'}); };
+    w.querySelector('.sp').onclick=function(){step(-1)}; w.querySelector('.sn').onclick=function(){step(1)};
+    st.tabIndex=0; st.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1); });
+    var down=false,x0=0,s0=0,moved=false;
+    st.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse')return; down=true;moved=false;x0=e.clientX;s0=st.scrollLeft;st.style.scrollSnapType='none';st.style.cursor='grabbing'; });
+    addEventListener('pointermove',function(e){ if(!down)return; var dx=e.clientX-x0; if(Math.abs(dx)>4)moved=true; st.scrollLeft=s0-dx; });
+    addEventListener('pointerup',function(){ if(!down)return; down=false; st.style.scrollSnapType=''; st.style.cursor=''; });
+    st.addEventListener('click',function(e){ if(moved){e.stopPropagation();e.preventDefault();} },true);
+  });
+
+  // ---- lightbox: cycles through images in the same section
+  var lb=document.getElementById('lb'), im=document.getElementById('lbimg'), cap=document.getElementById('lbcap'), set=[], cur=0;
+  function label(img){ var s=img.closest('.item,.page'); var t=s&&(s.querySelector('.phead h1')||s.querySelector('.band span')); return t?(t.firstChild.textContent||t.textContent):''; }
+  function show(n){ cur=(n+set.length)%set.length; var s=set[cur]; im.src=s.src; im.alt=s.alt; cap.textContent=label(s)+' — '+(cur+1)+' / '+set.length; }
+  function open(img,scope){ set=[].slice.call(scope.querySelectorAll('img')); show(set.indexOf(img)); lb.classList.add('show'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('show'); document.body.style.overflow=''; }
+  document.querySelectorAll('.lbx').forEach(function(m){
+    m.addEventListener('click',function(e){
+      var img=e.target.tagName==='IMG'?e.target:(m.querySelector('img.on')||m.querySelector('img'));
+      open(img, document.getElementById('workshops'));
+    });
+  });
+  pages.forEach(function(p){ p.querySelectorAll('img').forEach(function(img){ img.addEventListener('click',function(){ open(img,p); }); }); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.getElementById('lbx').onclick=close;
+  document.getElementById('lbp').onclick=function(e){e.stopPropagation();show(cur-1)};
+  document.getElementById('lbn').onclick=function(e){e.stopPropagation();show(cur+1)};
+  addEventListener('keydown',function(e){
+    if(!lb.classList.contains('show')) return;
+    if(e.key==='Escape') close(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1);
+  });
+})();
+</script>
+</body>
+</html>
